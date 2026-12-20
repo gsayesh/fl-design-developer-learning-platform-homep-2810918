@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>phone status bar (baked to statusbar.png for the device mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #090a0d; }
+  #bar { width: 254px; height: 30px; padding: 3px 20px 0 24px; display: flex; align-items: center; justify-content: space-between; background: #090a0d; font: 600 11.5px/1 'Geist', sans-serif; letter-spacing: -0.01em; color: #e7eaee; }
+  .ind { display: flex; align-items: flex-end; gap: 2px; }
+  .ind i { display: block; width: 2.5px; border-radius: 1px; background: #e7eaee; }
+  .ind i:nth-child(1) { height: 4px; } .ind i:nth-child(2) { height: 6px; } .ind i:nth-child(3) { height: 8px; } .ind i:nth-child(4) { height: 10px; }
+  .ind u { display: block; width: 19px; height: 10px; border-radius: 3px; border: 1px solid rgba(231, 234, 238, 0.6); padding: 1px; margin-left: 5px; }
+  .ind u::after { content: ""; display: block; width: 72%; height: 100%; border-radius: 1.5px; background: #e7eaee; }
+</style>
+</head>
+<body><div id="bar"><span>9:41</span><span class="ind"><i></i><i></i><i></i><i></i><u></u></span></div></body>
+</html>

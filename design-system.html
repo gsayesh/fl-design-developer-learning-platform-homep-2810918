@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>underhood · Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  body { background: #000; overflow-x: auto; }
+  .board { width: 1600px; height: 1200px; padding: 52px 64px 56px; position: relative; overflow: hidden; background: var(--bg-canvas); display: flex; flex-direction: column; gap: 32px; margin: 0 auto 24px; }
+  .board::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px 320px at 100% 0%, rgba(255, 122, 31, 0.10), transparent 70%), radial-gradient(circle at 1px 1px, rgba(203, 208, 216, 0.13) 1px, transparent 1.6px); background-size: auto, 28px 28px; -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 34%); mask-image: linear-gradient(200deg, #000 0%, transparent 34%); }
+  .board > * { position: relative; }
+  .bh { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 26px; border-bottom: 1px solid var(--border-subtle); }
+  .bh__k { display: flex; align-items: center; gap: 14px; font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-tertiary); }
+  .bh__k b { color: var(--accent-text); font-weight: 500; } .bh__k .logo { font-size: 15px; text-transform: none; letter-spacing: -0.03em; } .bh__k .logo svg { width: 20px; height: 20px; }
+  .bh h1 { margin-top: 16px; font: 600 46px/1 var(--font-sans); letter-spacing: -0.038em; }
+  .bh p { max-width: 560px; font: 400 15px/1.55 var(--font-sans); color: var(--text-secondary); text-align: right; }
+  .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px 40px; flex: 1; min-height: 0; align-content: space-between; }
+  .blk { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .blk > h2 { display: flex; align-items: center; gap: 12px; font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-secondary); }
+  .blk > h2::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); } .blk > h2 small { font: inherit; color: var(--text-tertiary); order: 3; }
+  .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+  .tok { font: 500 12.5px/1.35 var(--font-mono); color: var(--text-primary); } .hex { font: 400 12px/1.35 var(--font-mono); color: var(--text-tertiary); }
+  .role { font: 400 12.5px/1.4 var(--font-sans); color: var(--text-tertiary); }
+  .row { display: flex; gap: 16px; } .row > * { flex: 1; min-width: 0; } .col { display: flex; flex-direction: column; gap: 12px; }
+  .sw { display: flex; flex-direction: column; gap: 3px; } .sw__c { height: 76px; border-radius: var(--radius-md); border: 1px solid var(--border-default); margin-bottom: 8px; }
+  .trow { display: grid; grid-template-columns: 250px 190px 100px 1fr; align-items: center; gap: 16px; height: 44px; border-bottom: 1px solid var(--border-subtle); } .trow b { font: 600 19px/1 var(--font-sans); letter-spacing: -0.015em; }
+  .cr { white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; font: 500 12px/1 var(--font-mono); color: var(--text-secondary); justify-self: end; } .cr i { font-style: normal; padding: 3px 6px; border-radius: 4px; background: var(--success-subtle); color: var(--success); font-size: 11px; } .cr i.lo { background: var(--bg-raised); color: var(--text-tertiary); }
+  .ramp { display: flex; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-default); } .ramp div { flex: 1; height: 64px; }
+  .rampk { display: flex; } .rampk div { flex: 1; display: flex; flex-direction: column; gap: 2px; padding-top: 8px; } .rampk .tok { font-size: 12px; } .rampk .hex { font-size: 10.5px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; align-items: baseline; }
+  .st { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 10px; }
+  .st__c { display: flex; gap: 8px; } .st__c i { height: 40px; flex: 1; border-radius: var(--radius-sm); } .st__c i + i { border: 1px solid var(--border-default); }
+  .leg { display: grid; grid-template-columns: repeat(5, auto); gap: 8px 16px; justify-content: start; } .leg span { display: inline-flex; align-items: center; gap: 7px; font: 400 12px/1 var(--font-mono); color: var(--text-secondary); } .leg i { width: 9px; height: 9px; border-radius: 3px; }
+  .spec { display: grid; grid-template-columns: 208px 1fr; align-items: center; gap: 24px; padding: 19px 0; border-bottom: 1px solid var(--border-subtle); min-width: 0; } .spec:first-of-type { padding-top: 0; }
+  .spec__s { white-space: nowrap; overflow: hidden; color: var(--text-primary); min-width: 0; } .spec .hex { text-transform: none; }
+  .fam { padding: 22px 24px; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 10px; }
+  .fam__aa { font-size: 84px; line-height: 0.95; letter-spacing: -0.05em; font-weight: 600; } .fam__ab { font-size: 15px; line-height: 1.5; color: var(--text-secondary); word-break: break-all; }
+  .rules { display: flex; flex-direction: column; gap: 10px; } .rules li { display: flex; gap: 10px; font: 400 13.5px/1.5 var(--font-sans); color: var(--text-secondary); } .rules li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 2px; background: var(--accent); } .rules b { color: var(--text-primary); font-weight: 600; }
+  .rules--no li::before { background: var(--danger); }
+  .sp { display: grid; grid-template-columns: 96px 44px 1fr; align-items: center; gap: 12px; height: 36px; border-bottom: 1px solid var(--border-subtle); } .sp i { height: 14px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--ember-300)); }
+  .tile { height: 96px; background: var(--bg-raised); border: 1px solid var(--border-default); display: grid; place-items: center; } .tcap { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+  .dur { display: grid; grid-template-columns: 128px 56px 1fr; align-items: center; gap: 12px; height: 26px; } .dur i { height: 6px; border-radius: 3px; background: var(--accent); }
+  .ease { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); } .ease svg { width: 100%; height: 70px; display: block; margin-bottom: 8px; }
+  .grid12 { position: relative; height: 150px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); padding: 0 8.33%; display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.67%; } .grid12 i { background: var(--accent-subtle); border-left: 1px solid var(--accent-border); border-right: 1px solid var(--accent-border); }
+  .grid12 span { position: absolute; bottom: 12px; padding: 5px 8px; border-radius: 4px; background: var(--bg-canvas); border: 1px solid var(--border-subtle); font: 500 11px/1 var(--font-mono); color: var(--text-tertiary); }
+  .mx { display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 18px 16px; align-items: center; } .mx .h { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-tertiary); } .mx .btn { justify-self: start; }
+  .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 20px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 10px 10px; align-items: center; }
+  .lab { font: 500 11px/1 var(--font-mono); color: var(--text-tertiary); letter-spacing: 0.04em; text-transform: uppercase; }
+  .stk { display: flex; flex-direction: column; gap: 6px; } .stk .ms { cursor: default; }
+  .annot { display: grid; grid-template-columns: 1fr 92px; align-items: center; gap: 12px; } .annot .lab { justify-self: end; }
+  .board .project-card { min-height: 0; } .board .callout { align-items: flex-start; }
+  .board .code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-term" viewBox="0 0 16 16"><path d="M3 4.5l3.5 3.5L3 11.5M8.5 12h4.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 7.5V11M8 5.2v.1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+</svg>
+
+<!-- ═════════ 01 COLOUR ═════════ -->
+<section class="board" id="ds-1">
+  <header class="bh"><div><div class="bh__k"><span class="logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood</span></span><span>Design system</span><b>01 / 05</b></div><h1>Colour</h1></div>
+    <p>Cool near-black surfaces, one ember accent. Orange always means “act here” or “you are here”, green always means “tests passed”. Components use the semantic names, never the raw ramp.</p></header>
+  <div class="g">
+    <div class="blk s7"><h2>Surfaces <small>bg-*</small></h2><div class="row" data-sw="bg-sunken|Wells: code, terminal, inputs;bg-canvas|Page background;bg-surface|Cards, panels;bg-raised|Raised cards, menus;bg-overlay|Popovers, tooltips;bg-hover|Row and control hover"></div></div>
+    <div class="blk s5"><h2>Borders <small>border-*</small></h2><div class="row" data-sw="border-subtle|Dividers inside surfaces;border-default|Cards, inputs;border-strong|Hover, active outlines"></div></div>
+    <div class="blk s7"><h2>Text <small>contrast on bg-canvas</small></h2><div id="textRows"></div></div>
+    <div class="blk s5"><h2>Accent · Ember <small>accent-*</small></h2>
+      <div><div class="ramp" id="emberRamp"></div><div class="rampk" id="emberKeys"></div></div>
+      <div class="kv" id="accentKv"></div>
+    </div>
+    <div class="blk s7"><h2>Status <small>solid + 12% tint</small></h2><div class="row" id="status"></div></div>
+    <div class="blk s5"><h2>Code <small>syntax-* · diff-*</small></h2>
+      <div class="codeblock"><pre class="code" data-lang="python" data-marks=" -+">def hash_object(data: bytes) -> str:
+    return None  # todo
+    return hashlib.sha1(b"blob 12\0" + data).hexdigest()</pre></div>
+      <div class="leg" id="syntaxLeg"></div>
+    </div>
+    <div class="blk s12"><h2>Ink · neutral ramp <small>primitives, 14 steps</small></h2><div><div class="ramp" id="inkRamp"></div><div class="rampk" id="inkKeys"></div></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 02 TYPOGRAPHY ═════════ -->
+<section class="board" id="ds-2">
+  <header class="bh"><div><div class="bh__k"><span class="logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood</span></span><span>Design system</span><b>02 / 05</b></div><h1>Typography</h1></div>
+    <p>Two families. Geist speaks to the learner, JetBrains Mono shows anything they type or read in a terminal. Twelve named styles cover every screen.</p></header>
+  <div class="g">
+    <div class="blk s8"><h2>Type scale <small>size / line-height · tracking · weight</small></h2><div id="specs"></div></div>
+    <div class="blk s4"><h2>Families</h2>
+      <div class="fam"><div class="fam__aa" style="font-family:var(--font-sans)">Aa</div><div class="tok">Geist · --font-sans</div><div class="fam__ab" style="font-family:var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div><div class="role">Headings, body, buttons · 400 / 500 / 600</div></div>
+      <div class="fam"><div class="fam__aa" style="font-family:var(--font-mono);letter-spacing:-0.08em;color:var(--accent)">$_</div><div class="tok">JetBrains Mono · --font-mono</div><div class="fam__ab" style="font-family:var(--font-mono);font-size:13.5px">0O 1lI {} [] () => != .git/objects/3b/18e5</div><div class="role">Code, commands, hashes, labels, counts · 400 / 500 / 600</div></div>
+      <h2 style="margin-top:6px">Weights</h2>
+      <div class="row" style="gap:12px"><div class="st" style="gap:4px;padding:14px 16px"><span style="font:400 22px/1.2 var(--font-sans);letter-spacing:-0.02em">Regular</span><span class="hex">400 · body</span></div><div class="st" style="gap:4px;padding:14px 16px"><span style="font:500 22px/1.2 var(--font-sans);letter-spacing:-0.02em">Medium</span><span class="hex">500 · controls</span></div><div class="st" style="gap:4px;padding:14px 16px"><span style="font:600 22px/1.2 var(--font-sans);letter-spacing:-0.02em">Semibold</span><span class="hex">600 · headings</span></div></div>
+      <h2 style="margin-top:6px">Rules</h2>
+      <ul class="rules"><li><span><b>Headings are tight.</b> Tracking runs from -0.045em at 88px to -0.012em at 18px.</span></li><li><span><b>Mono means machine.</b> If the learner would type it or see it in a terminal, set it in mono.</span></li><li><span><b>Labels are 12px mono caps</b> at +0.08em. One per section, never two in a row.</span></li><li><span><b>Body stays under 68 characters</b> per line on every breakpoint.</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 03 SPACE, SHAPE, DEPTH, MOTION ═════════ -->
+<section class="board" id="ds-3">
+  <header class="bh"><div><div class="bh__k"><span class="logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood</span></span><span>Design system</span><b>03 / 05</b></div><h1>Space, shape, depth, motion</h1></div>
+    <p>Everything sits on a 4px grid. Corners stay small and precise like a developer tool, depth comes from borders first and shadows second, and motion is quick.</p></header>
+  <div class="g">
+    <div class="blk s6"><h2>Spacing <small>--space-* · 4px base</small></h2><div id="spaces"></div></div>
+    <div class="blk s6"><h2>Radius <small>--radius-*</small></h2><div class="row" id="radii"></div>
+      <h2 style="margin-top:14px">Elevation and focus <small>--shadow-* · --focus-ring</small></h2><div class="row" id="shadows" style="gap:22px;padding:6px 4px 0"></div>
+      <h2 style="margin-top:14px">Motion <small>--duration-* · --ease-*</small></h2>
+      <div class="row" style="gap:28px;align-items:center"><div id="durs" style="flex:1.1"></div><div class="row" id="eases" style="flex:1.5;gap:12px"></div></div>
+    </div>
+    <div class="blk s7"><h2>Grid and breakpoints <small>12 columns · 1200 container · 24 gutter</small></h2>
+      <div class="grid12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span style="left:14px">margin 120</span><span style="left:50%;transform:translateX(-50%);color:var(--accent-text)">container 1200 · 12 × 78 + 11 × 24</span><span style="right:14px">1440</span></div>
+      <div class="row" style="gap:12px" id="bps"></div>
+    </div>
+    <div class="blk s5"><h2>Tokens in code <small>tokens.css · tokens.json</small></h2>
+      <div class="codeblock"><div class="codeblock__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-file"/></svg>button.css<span class="sp"></span>semantic names only</div><pre class="code" data-lang="c">.btn--primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast);
+}</pre></div>
+      <div class="codeblock"><div class="codeblock__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-file"/></svg>tokens.json<span class="sp"></span>W3C DTCG · Figma Variables</div><pre class="code" data-lang="c">"accent": { "default": {
+  "$type": "color",
+  "$value": "{primitive.color.ember.500}" } }</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 04 CONTROLS ═════════ -->
+<section class="board" id="ds-4">
+  <header class="bh"><div><div class="bh__k"><span class="logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood</span></span><span>Design system</span><b>04 / 05</b></div><h1>Buttons, inputs, controls</h1></div>
+    <p>Every control in every state. One primary button per view: it is the next step for the learner. Focus is always a visible 2px ember ring.</p></header>
+  <div class="g">
+    <div class="blk s12"><h2>Buttons <small>.btn · 4 variants × 6 states</small></h2><div class="mx" id="btnMx"></div></div>
+    <div class="blk s12" style="margin-top:-6px"><div class="row" style="gap:40px;align-items:center">
+      <div class="wrap" style="flex:1.25"><span class="lab" style="width:100px">Sizes</span><a class="btn btn--secondary btn--sm">Small 32</a><a class="btn btn--secondary">Medium 40</a><a class="btn btn--secondary btn--lg">Large 48</a></div>
+      <div class="wrap" style="flex:2"><span class="lab">With icon, with key</span><a class="btn btn--primary btn--lg">Start the Git project <svg class="ic ic--arrow"><use href="#i-arrow"/></svg></a><a class="btn btn--primary">Run tests <kbd class="kbd">⌘↵</kbd></a><a class="btn btn--secondary"><svg class="ic"><use href="#i-lock"/></svg>Unlocks after 02</a><a class="btn btn--ghost">Skip for now</a></div>
+    </div></div>
+    <div class="blk s12"><h2>Inputs <small>.input · .field</small></h2><div class="fields" id="fields"></div></div>
+    <div class="blk s4"><h2>Segmented control · tabs</h2>
+      <div class="seg" style="align-self:flex-start"><button class="seg__item is-on">Python</button><button class="seg__item is-hover">Go</button><button class="seg__item">Rust</button><button class="seg__item">TypeScript</button><button class="seg__item">C</button></div>
+      <div class="tabs" style="margin-top:8px"><span class="tab is-on">Instructions</span><span class="tab is-hover">Tests<span class="count">3</span></span><span class="tab">Hints</span><span class="tab">Solutions</span></div>
+      <div class="wrap" style="margin-top:8px;gap:20px"><span class="check is-on"><span class="check__box"><svg class="ic"><use href="#i-check"/></svg></span>Show hints</span><span class="check"><span class="check__box"></span>Unchecked</span><span class="check"><span class="switch is-on"></span>On</span><span class="check"><span class="switch"></span>Off</span></div>
+    </div>
+    <div class="blk s4"><h2>Badges · difficulty</h2>
+      <div class="wrap"><span class="badge">Neutral</span><span class="badge badge--accent"><span class="badge__dot"></span>You are here</span><span class="badge badge--success"><svg class="ic"><use href="#i-check"/></svg>Passed</span><span class="badge badge--danger"><svg class="ic"><use href="#i-x"/></svg>Failed</span><span class="badge badge--warning">Hint used</span><span class="badge badge--info">New</span><span class="badge badge--locked"><svg class="ic"><use href="#i-lock"/></svg>Locked</span></div>
+      <div class="wrap" style="gap:24px;margin-top:6px"><span class="level level--1"><span class="level__bars"><i></i><i></i><i></i></span>Beginner</span><span class="level level--2"><span class="level__bars"><i></i><i></i><i></i></span>Intermediate</span><span class="level level--3"><span class="level__bars"><i></i><i></i><i></i></span>Advanced</span></div>
+      <div class="wrap" style="margin-top:6px"><span class="lab">Keys</span><kbd class="kbd">⌘K</kbd><kbd class="kbd">⌘↵</kbd><kbd class="kbd">Esc</kbd><span class="tooltip" style="margin-left:14px">Run tests <kbd class="kbd">⌘↵</kbd></span></div>
+    </div>
+    <div class="blk s4"><h2>Progress</h2>
+      <div class="col" style="gap:14px"><div class="annot"><div class="progress"><div class="progress__bar" style="--value:50%"></div></div><span class="lab">2 / 4 steps</span></div>
+      <div class="annot"><div class="progress progress--success"><div class="progress__bar" style="--value:100%"></div></div><span class="lab">Passed</span></div>
+      <div class="annot"><div class="progress progress--seg"><i class="is-done"></i><i class="is-done"></i><i class="is-current"></i><i></i><i></i><i></i><i></i><i></i></div><span class="lab">Milestone 3</span></div></div>
+      <ul class="rules" style="margin-top:4px"><li><span><b>Ember is the step in progress,</b> green is everything already passed.</span></li><li><span><b>Segments</b> for milestones, a bar for steps inside one.</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 05 PATTERNS ═════════ -->
+<section class="board" id="ds-5">
+  <header class="bh"><div><div class="bh__k"><span class="logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood</span></span><span>Design system</span><b>05 / 05</b></div><h1>Journey, cards, code, feedback</h1></div>
+    <p>The patterns that make the learning path readable at a glance: where you have been, where you are and what is still locked.</p></header>
+  <div class="g">
+    <div class="blk s7"><h2>Milestone row <small>.ms · passed / current / upcoming / hover / bonus</small></h2>
+      <div class="stk" id="msDemo"></div>
+    </div>
+    <div class="blk s5"><h2>Step checklist <small>.step</small></h2>
+      <div class="stk" style="gap:4px">
+        <div class="annot"><div class="step is-done"><span class="step__mark"><span>1</span><svg class="ic"><use href="#i-check"/></svg></span>Read the file as raw bytes</div><span class="lab">Passed</span></div>
+        <div class="annot"><div class="step is-current"><span class="step__mark"><span>2</span><svg class="ic"><use href="#i-check"/></svg></span>Prefix the header: blob 12\0</div><span class="lab">Current</span></div>
+        <div class="annot"><div class="step is-failed"><span class="step__mark"><span>3</span></span>Hash header and content with SHA-1</div><span class="lab">Failed</span></div>
+        <div class="annot"><div class="step is-locked"><span class="step__mark"><span>4</span></span>Deflate with zlib and write the object</div><span class="lab">Locked</span></div>
+      </div>
+      <h2 style="margin-top:10px">Project card <small>.project-card · default / hover</small></h2>
+      <div class="row" id="cards"></div>
+    </div>
+    <div class="blk s4"><h2>Code block <small>added / removed / current line</small></h2>
+      <div class="codeblock"><div class="codeblock__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-file"/></svg>mygit/objects.py<span class="sp"></span><span class="badge badge--success" style="height:20px">+2 −1</span></div><pre class="code" data-lang="python" data-marks="  -++ !">def hash_object(data: bytes) -> str:
+    header = f"blob {len(data)}\0".encode()
+    return None
+    store = header + data
+    sha = hashlib.sha1(store).hexdigest()
+    write_object(sha, store)
+    return sha</pre></div>
+    </div>
+    <div class="blk s4"><h2>Terminal <small>.term</small></h2>
+      <div class="term"><div class="term__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-term"/></svg>terminal<span class="sp"></span>~/mygit</div><div class="term__body"><span class="p">$ </span><span class="cmd">./mygit hash-object -w hello.txt</span>
+<span class="hash">3b18e512dba79e4c8300dd08aeb37f8e728b8dad</span>
+<span class="p">$ </span><span class="cmd">make test</span>
+<span class="ok">✓</span> header is "blob 12\0"
+<span class="ok">✓</span> sha-1 matches git
+<span class="bad">✕</span> object is zlib-compressed
+<span class="dim">2 passed, 1 failed in 0.04s</span></div></div>
+    </div>
+    <div class="blk s4"><h2>Feedback <small>.callout · .toast</small></h2>
+      <div class="callout callout--info"><svg class="ic"><use href="#i-info"/></svg><span><b>Why SHA-1?</b> The hash is the address of the object.</span></div>
+      <div class="callout callout--success"><svg class="ic"><use href="#i-check"/></svg><span><b>All tests passed.</b> Milestone 02 is complete.</span></div>
+      <div class="callout callout--warning"><svg class="ic"><use href="#i-info"/></svg><span><b>Hint.</b> The size in the header is the byte length.</span></div>
+      <div class="callout callout--danger"><svg class="ic"><use href="#i-x"/></svg><span><b>1 test failed.</b> Expected 3b18e51, got 95d09f2.</span></div>
+      <div class="toast" style="align-self:flex-start"><span class="toast__icon"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Step 3 passed</b><small>your hash matches real Git</small></span></div>
+    </div>
+  </div>
+</section>
+
+<script src="js/site.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), root = getComputedStyle(document.documentElement);
+  const v = n => root.getPropertyValue('--' + n).trim();
+  const probe = document.createElement('i'); document.body.append(probe);
+  const rgb = n => { probe.style.color = `var(--${n})`; return getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); };
+  const hex = n => { const [r, g, b, a] = rgb(n); const h = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join(''); return a !== undefined && a < 1 ? `${h.toUpperCase()} · ${Math.round(a * 100)}%` : h.toUpperCase(); };
+  const lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const cr = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const sw = (n, role) => `<div class="sw"><div class="sw__c" style="background:var(--${n})"></div><span class="tok">${n}</span><span class="hex">${hex(n)}</span><span class="role">${role}</span></div>`;
+  document.querySelectorAll('[data-sw]').forEach(el => { el.innerHTML = el.dataset.sw.split(';').map(x => sw(...x.split('|'))).join(''); });
+
+  $('#textRows').innerHTML = [['text-primary', 'Headings, body'], ['text-secondary', 'Supporting copy'], ['text-tertiary', 'Meta, captions, labels'], ['text-disabled', 'Placeholder, disabled'], ['accent-text', 'Accent text, links']].map(([n, role]) => {
+    const c = cr(n, 'bg-canvas'); return `<div class="trow"><b style="color:var(--${n})">Build your own Git</b><span class="tok">${n}</span><span class="hex">${hex(n)}</span><span class="cr">${role} · ${c.toFixed(1)}:1 <i class="${c < 4.5 ? 'lo' : ''}">${c >= 7 ? 'AAA' : c >= 4.5 ? 'AA' : 'UI only'}</i></span></div>`; }).join('');
+  const ramp = (fam, steps, r, k) => { $(r).innerHTML = steps.map(s => `<div style="background:var(--${fam}-${s})"></div>`).join(''); $(k).innerHTML = steps.map(s => `<div><span class="tok">${s}</span><span class="hex">${hex(fam + '-' + s)}</span></div>`).join(''); };
+  ramp('ember', [200, 300, 400, 500, 600, 700, 900], '#emberRamp', '#emberKeys');
+  ramp('ink', [1000, 950, 900, 850, 800, 750, 700, 600, 500, 400, 300, 200, 100, 50], '#inkRamp', '#inkKeys');
+  $('#accentKv').innerHTML = [['accent', 'ember-500 · primary action, current step'], ['accent-hover', 'ember-400'], ['accent-pressed', 'ember-600'], ['accent-text', 'ember-300 · accent on dark, 11.3:1'], ['accent-subtle', 'ember-500 at 12% · tint fill'], ['text-on-accent', 'ink-1000 on ember-500 · ' + cr('text-on-accent', 'accent').toFixed(1) + ':1']].map(([a, b]) => `<span class="tok">${a}</span><span class="role">${b}</span>`).join('');
+  $('#status').innerHTML = [['success', 'Passed, done', 'badge--success', 'Passed'], ['warning', 'Hints, caution', 'badge--warning', 'Hint'], ['danger', 'Failed, destructive', 'badge--danger', 'Failed'], ['info', 'Info, links', 'badge--info', 'Info']].map(([n, role, b, t]) =>
+    `<div class="st"><div class="st__c"><i style="background:var(--${n})"></i><i style="background:var(--${n}-subtle)"></i></div><div><span class="tok">${n}</span> <span class="hex">${hex(n)}</span></div><div class="role">${role} · ${cr(n, 'bg-canvas').toFixed(1)}:1</div><span class="badge ${b}" style="align-self:flex-start"><span class="badge__dot"></span>${t}</span></div>`).join('');
+  $('#syntaxLeg').innerHTML = ['keyword', 'function', 'string', 'number', 'type', 'comment', 'plain'].map(n => `<span><i style="background:var(--syntax-${n})"></i>syntax-${n}</span>`).join('') + '<span><i style="background:var(--diff-add-fg)"></i>diff-add</span><span><i style="background:var(--diff-del-fg)"></i>diff-del</span>';
+
+  const samples = { display: 'Build your own Git.', h1: 'Eight tested milestones', h2: 'Read. Build. Test. Pass.', h3: 'Store a file as a blob', h4: 'Build your own Shell', 'body-lg': 'Start with an empty folder. Finish with a tool you wrote yourself.', body: 'Every milestone ends with something that works and tests that prove it.', 'body-sm': 'Parse commands, fork processes and wire up pipes and redirects.', caption: '4 steps · about 1 h · unlocks after milestone 01', label: 'The journey', code: 'sha = hashlib.sha1(store).hexdigest()', 'code-sm': '3b18e512dba79e4c8300dd08aeb37f8e728b8dad' };
+  $('#specs').innerHTML = Object.entries(samples).map(([k, s]) => { const m = v('text-' + k).match(/^(\d+) ([\d.]+)px\/([\d.]+)/), tr = v('tracking-' + k);
+    return `<div class="spec"><div><div class="tok">text-${k}</div><div class="hex">${m[2]} / ${m[3]} · ${tr} · ${m[1]}</div></div><div class="spec__s" style="font:var(--text-${k});letter-spacing:var(--tracking-${k})${k === 'label' ? ';text-transform:uppercase;color:var(--accent-text)' : ''}">${s}</div></div>`; }).join('');
+
+  $('#spaces').innerHTML = ['0-5', 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32].map(k => { const px = parseInt(v('space-' + k)); return `<div class="sp"><span class="tok">space-${k}</span><span class="hex">${px}</span><span><i style="display:block;width:${px * 3}px"></i></span></div>`; }).join('');
+  $('#radii').innerHTML = ['xs', 'sm', 'md', 'lg', 'xl', 'full'].map((k, i) => `<div><div class="tile" style="height:74px;border-radius:var(--radius-${k})"></div><div class="tcap"><span class="tok">radius-${k}</span><span class="hex">${k === 'full' ? '999' : parseInt(v('radius-' + k))}px</span><span class="role">${['Chips, kbd', 'Buttons, inputs', 'Small cards, code', 'Cards, toasts', 'Panels, windows', 'Pills, badges'][i]}</span></div></div>`).join('');
+  $('#shadows').innerHTML = [['shadow-1', 'Cards at rest'], ['shadow-2', 'Raised, menus'], ['shadow-3', 'Windows, toasts'], ['shadow-glow', 'Primary CTA'], ['focus-ring', 'Keyboard focus']].map(([k, r]) => `<div><div class="tile" style="height:70px;border-radius:var(--radius-md);box-shadow:var(--${k})"></div><div class="tcap"><span class="tok">${k}</span><span class="role">${r}</span></div></div>`).join('');
+  $('#durs').innerHTML = ['fast', 'base', 'slow', 'reveal'].map((k, i) => { const ms = parseInt(v('duration-' + k)); return `<div class="dur"><span class="tok">duration-${k}</span><span class="hex">${ms}ms</span><span><i style="display:block;width:${ms / 8}%"></i></span></div>`; }).join('') + '<div class="role" style="margin-top:8px">fast: hover, press · base: state change · slow: panels · reveal: on scroll</div>';
+  $('#eases').innerHTML = ['standard', 'out', 'in-out'].map(k => { const [a, b, c2, d] = v('ease-' + k).match(/-?[\d.]+/g).map(Number);
+    return `<div class="ease"><svg viewBox="0 0 100 70"><path d="M5 65H95M5 65V5" stroke="var(--border-default)" fill="none"/><path d="M5 65C${5 + a * 90} ${65 - b * 60} ${5 + c2 * 90} ${65 - d * 60} 95 5" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="tok">ease-${k}</span></div>`; }).join('');
+  $('#bps').innerHTML = [['bp-sm', '480', 'Large phones'], ['bp-md', '768', 'Single column below'], ['bp-lg', '1024', 'Journey goes side by side'], ['bp-xl', '1280', 'Hero goes side by side']].map(([k, px, r]) => `<div class="st" style="gap:4px;padding:12px 14px"><span class="tok">${k} · ${px}px</span><span class="role">${r}</span></div>`).join('');
+
+  const variants = ['primary', 'secondary', 'ghost', 'danger'], states = [['Default', ''], ['Hover', 'is-hover'], ['Pressed', 'is-active'], ['Focus', 'is-focus'], ['Disabled', 'is-disabled'], ['Loading', 'is-loading']];
+  $('#btnMx').innerHTML = '<span></span>' + states.map(s => `<span class="h">${s[0]}</span>`).join('') + variants.map(vr => `<span class="tok">${vr}</span>` + states.map(s => `<a class="btn btn--${vr} ${s[1]}">${vr === 'danger' ? 'Reset progress' : vr === 'primary' ? 'Start project' : vr === 'secondary' ? 'See milestones' : 'Sign in'}</a>`).join('')).join('');
+  const f = (label, cls, val, hint, extra) => `<div class="field ${cls.includes('error') ? 'is-error' : cls.includes('success') ? 'is-success' : ''}"><span class="field__label">${label}</span><div class="input ${cls}">${extra || ''}<input ${cls.includes('disabled') ? 'disabled' : ''} value="${val}" placeholder="you@example.com">${cls.includes('search') ? '<kbd class="kbd">⌘K</kbd>' : ''}</div><span class="field__hint">${hint}</span></div>`;
+  const si = '<svg class="ic"><use href="#i-search"/></svg>';
+  $('#fields').innerHTML = f('Default', '', '', 'Placeholder uses text-disabled') + f('Hover', 'is-hover', '', 'Border goes to border-strong') + f('Focus', 'is-focus', 'ada@', 'Ember border and 3px tint ring') + f('Filled', '', 'ada@example.com', 'Value uses text-primary')
+    + f('Error', 'is-error', 'ada@example', '<svg class="ic"><use href="#i-info"/></svg>Enter a valid address') + f('Success', 'is-success', 'ada@example.com', '<svg class="ic"><use href="#i-check"/></svg>You are on the list') + f('Disabled', 'is-disabled', 'Sign in to edit', 'No hover, no focus') + f('Search', 'search', '', 'Opens the command palette', si).replace('you@example.com', 'Search projects');
+
+  const ms = (cls, n, t, cmd, d, st, tm, lab) => `<div class="annot"><div class="ms ${cls}"><span class="ms__node"><span>${n}</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">${t} <code class="ms__cmd">${cmd}</code></span><span class="ms__desc">${d}</span></span><span class="ms__meta"><b>${st} steps</b><span>${tm}</span></span></div><span class="lab">${lab}</span></div>`;
+  $('#msDemo').innerHTML = ms('is-done', '01', 'Create the repository', 'init', 'Lay out .git by hand: objects, refs and HEAD.', 3, '45 min', 'Passed') + ms('is-current is-active', '02', 'Store a file as a blob', 'hash-object', 'Header, SHA-1, zlib. A content-addressed store.', 4, '1 h', 'Current') + ms('', '03', 'Read objects back', 'cat-file', 'Find an object by hash, inflate it, parse it.', 3, '45 min', 'Upcoming') + ms('is-hover', '04', 'Snapshot a directory', 'write-tree', 'Modes, names and 20-byte hashes in a tree.', 5, '1 h 30', 'Hover') + ms('ms--bonus', '08', 'Bonus: diff and clone', 'diff', 'Optional branch off the main path.', 6, '3 h', 'Bonus');
+  const card = (cls, g, t, d, lv, lvl, n, h) => `<div class="project-card ${cls}" style="padding:20px;gap:12px"><div class="project-card__top"><span class="glyph">${g}</span><span class="badge badge--success"><span class="badge__dot"></span>Available</span></div><h3>${t}</h3><p>${d}</p><div class="project-card__meta" style="gap:12px"><span class="level level--${lv}"><span class="level__bars"><i></i><i></i><i></i></span>${lvl}</span><span><svg class="ic"><use href="#i-clock"/></svg>${h}</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></div>`;
+  $('#cards').innerHTML = card('', '$_', 'Build your own Shell', 'Parse commands, fork processes, wire up pipes.', 1, 'Beginner', 6, '~8 h') + card('is-hover', 'SQL', 'Build your own SQLite', 'Read the file format and walk B-trees.', 3, 'Advanced', 10, '~18 h');
+  probe.remove();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>underhood · Build your own Git, one step at a time</title>
+<meta name="description" content="Learn how software really works by building it from scratch. Start with an empty folder and build your own Git in eight tested milestones.">
+<meta name="theme-color" content="#090A0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FF7A1F'/%3E%3Crect x='6' y='6' width='5' height='8' rx='1' fill='%23050608'/%3E%3Crect x='6' y='16' width='12' height='2.5' rx='1' fill='%23050608'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 16 16"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5.5" r="1.5"/><path d="M4.5 5v6M11.5 7c0 3-7 1.5-7 4"/></symbol>
+  <symbol id="i-term" viewBox="0 0 16 16"><path d="M3 4.5l3.5 3.5L3 11.5M8.5 12h4.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 7.5V11M8 5.2v.1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav__in">
+    <a class="logo" href="#top" aria-label="underhood home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg>
+      <span>underhood<span>.dev</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#journey">The journey</a><a href="#how">How it works</a><a href="#projects">Projects</a><a href="#proof">Why it works</a>
+    </nav>
+    <div class="nav__right">
+      <div class="input nav__search" role="search"><svg class="ic"><use href="#i-search"/></svg><span>Search projects</span><kbd class="kbd">⌘K</kbd></div>
+      <a class="btn btn--ghost btn--sm" href="#start">Sign in</a>
+      <a class="btn btn--primary btn--sm" href="#start">Start building</a>
+      <button class="btn btn--secondary btn--sm nav__menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__bg" id="heroBg"><canvas id="gl" aria-hidden="true"></canvas></div>
+  <div class="container hero__grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span><b>Featured project</b><i></i><span>8 milestones<span class="hide-s"> · 34 steps</span> · ~11 h</span></div>
+      <h1>Build your<br>own <em>Git</em>.</h1>
+      <p class="t-lead">Start with an empty folder. Finish with a version-control tool you wrote yourself, one small tested step at a time.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#start">Start the Git project <svg class="ic ic--arrow"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--secondary btn--lg" href="#journey">See the 8 milestones</a>
+      </div>
+      <div class="hero__lang">
+        <span class="label">Build it in</span>
+        <div class="seg" id="lang" role="group" aria-label="Language">
+          <button class="seg__item" aria-pressed="true" data-lang="python">Python</button>
+          <button class="seg__item" aria-pressed="false" data-lang="go">Go</button>
+          <button class="seg__item" aria-pressed="false" data-lang="rust">Rust</button>
+          <button class="seg__item" aria-pressed="false" data-lang="ts">TypeScript</button>
+          <button class="seg__item" aria-pressed="false" data-lang="c">C</button>
+        </div>
+      </div>
+      <div class="hero__facts">
+        <span><svg class="ic"><use href="#i-check"/></svg>Your editor, your terminal</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>Tests at every step</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>No videos to sit through</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="window" id="window">
+        <div class="window__bar">
+          <div class="window__dots"><i></i><i></i><i></i></div>
+          <div class="window__title"><b>Milestone 02</b><span class="hide-s" style="display:inline-flex;align-items:center;gap:8px"><svg class="ic" style="width:12px;height:12px"><use href="#i-chev"/></svg>Store a file as a blob</span></div>
+          <span class="sp"></span>
+          <span class="badge badge--accent" id="stepBadge"><span class="badge__dot"></span>Step 3 of 4</span>
+        </div>
+        <div class="window__body">
+          <aside class="lesson">
+            <div><h4>hash-object</h4><p>Git names every file by the SHA-1 of its content. Build that.</p></div>
+            <ol class="steps" id="heroSteps">
+              <li class="step is-done"><span class="step__mark"><span>1</span><svg class="ic"><use href="#i-check"/></svg></span>Read the file as bytes</li>
+              <li class="step is-done"><span class="step__mark"><span>2</span><svg class="ic"><use href="#i-check"/></svg></span>Add the blob header</li>
+              <li class="step is-current"><span class="step__mark"><span>3</span><svg class="ic"><use href="#i-check"/></svg></span>Hash it with SHA-1</li>
+              <li class="step is-locked"><span class="step__mark"><span>4</span><svg class="ic"><use href="#i-check"/></svg></span>Compress and store</li>
+            </ol>
+            <div class="lesson__foot"><div><span>Milestone progress</span><span id="heroCount">2 / 4</span></div><div class="progress"><div class="progress__bar" id="heroBar" style="--value:50%"></div></div></div>
+          </aside>
+          <div class="editor">
+            <div class="editor__tabs"><div class="editor__tab is-on"><svg class="ic" style="width:13px;height:13px"><use href="#i-file"/></svg><span id="fileName">mygit/objects.py</span></div><div class="editor__tab">README.md</div></div>
+<pre class="code" id="code" data-lang="python">import hashlib, zlib
+from pathlib import Path
+
+def hash_object(data: bytes, write: bool = True) -> str:
+    # Git stores "blob &lt;size&gt;\0" in front of the content
+    header = f"blob {len(data)}\0".encode()
+    store = header + data
+    sha = hashlib.sha1(store).hexdigest()
+    if write:
+        path = Path(".git/objects") / sha[:2] / sha[2:]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(zlib.compress(store))
+    return sha</pre>
+          </div>
+        </div>
+        <div class="term">
+          <div class="term__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-term"/></svg>terminal<span class="sp"></span><span>zsh · ~/mygit</span></div>
+          <div class="term__body" id="heroTerm"><span class="p">$ </span><span class="cmd">./mygit hash-object -w hello.txt</span>
+<span class="hash">3b18e512dba79e4c8300dd08aeb37f8e728b8dad</span>
+<span class="p">$ </span><span class="cmd" id="typed"></span><span class="cursor"></span><span id="termOut"></span></div>
+        </div>
+        <div class="float float--ref"><svg class="ic"><use href="#i-branch"/></svg><b>HEAD</b>→ refs/heads/main</div>
+        <div class="float float--toast" id="heroToast"><div class="toast"><span class="toast__icon"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Step 3 passed</b><small>your hash matches real Git</small></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="container strip__in">
+    <span class="label">You will implement</span>
+    <div class="strip__cmds">
+      <code>init</code><svg class="ic"><use href="#i-chev"/></svg><code>hash-object</code><svg class="ic"><use href="#i-chev"/></svg><code>cat-file</code><svg class="ic"><use href="#i-chev"/></svg><code>write-tree</code><svg class="ic"><use href="#i-chev"/></svg><code>commit-tree</code><svg class="ic"><use href="#i-chev"/></svg><code>branch</code><svg class="ic"><use href="#i-chev"/></svg><code>log</code><svg class="ic"><use href="#i-chev"/></svg><code>checkout</code><svg class="ic"><use href="#i-chev"/></svg><code>diff</code><svg class="ic"><use href="#i-chev"/></svg><code>clone</code>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="journey">
+  <div class="container">
+    <div class="section__head">
+      <div data-reveal><span class="label label--accent">The journey</span><h2>Eight milestones, from <code>git init</code> to real history.</h2></div>
+      <p class="t-lead" data-reveal>Every milestone ends with something that works and tests that prove it. You always know where you are, what comes next and how far there is to go.</p>
+    </div>
+    <div class="journey">
+      <div class="track" id="track">
+        <svg class="track__rail" viewBox="0 0 80 704" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+          <path class="rail-bg" d="M20 44V572"/><path class="rail-bonus" d="M20 572C20 616 76 616 76 660"/>
+          <path class="rail-fg" id="railFg" d="M20 44V572" stroke-dasharray="528" stroke-dashoffset="528"/>
+        </svg>
+        <button class="ms is-current is-active" data-i="0"><span class="ms__node"><span>01</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Create the repository <code class="ms__cmd">init</code></span><span class="ms__desc">Lay out .git by hand: objects, refs and a HEAD that points at main.</span></span><span class="ms__meta"><b>3 steps</b><span>45 min</span></span></button>
+        <button class="ms" data-i="1"><span class="ms__node"><span>02</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Store a file as a blob <code class="ms__cmd">hash-object</code></span><span class="ms__desc">Header, SHA-1, zlib. Why Git is a content-addressed store.</span></span><span class="ms__meta"><b>4 steps</b><span>1 h</span></span></button>
+        <button class="ms" data-i="2"><span class="ms__node"><span>03</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Read objects back <code class="ms__cmd">cat-file</code></span><span class="ms__desc">Find an object by its hash, inflate it and parse the header.</span></span><span class="ms__meta"><b>3 steps</b><span>45 min</span></span></button>
+        <button class="ms" data-i="3"><span class="ms__node"><span>04</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Snapshot a directory <code class="ms__cmd">write-tree</code></span><span class="ms__desc">Encode modes, names and 20-byte hashes into tree objects.</span></span><span class="ms__meta"><b>5 steps</b><span>1 h 30</span></span></button>
+        <button class="ms" data-i="4"><span class="ms__node"><span>05</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Record a commit <code class="ms__cmd">commit-tree</code></span><span class="ms__desc">Tie a tree to its parent, an author, a time and a message.</span></span><span class="ms__meta"><b>4 steps</b><span>1 h</span></span></button>
+        <button class="ms" data-i="5"><span class="ms__node"><span>06</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Name your commits <code class="ms__cmd">branch</code></span><span class="ms__desc">Refs are just files. Move HEAD, create branches, resolve names.</span></span><span class="ms__meta"><b>4 steps</b><span>1 h</span></span></button>
+        <button class="ms" data-i="6"><span class="ms__node"><span>07</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Walk history, restore files <code class="ms__cmd">log</code> <code class="ms__cmd">checkout</code></span><span class="ms__desc">Follow parent pointers back in time and rebuild the working tree.</span></span><span class="ms__meta"><b>5 steps</b><span>2 h</span></span></button>
+        <button class="ms ms--bonus" data-i="7"><span class="ms__node"><span>08</span><svg class="ic"><use href="#i-check"/></svg></span><span class="ms__main"><span class="ms__title">Bonus branch: diff and clone <code class="ms__cmd">diff</code> <code class="ms__cmd">clone</code></span><span class="ms__desc">Myers diff, packfiles and the smart HTTP protocol. Optional.</span></span><span class="ms__meta"><b>6 steps</b><span>3 h</span></span></button>
+      </div>
+
+      <aside class="detail" id="detail" data-reveal>
+        <div class="detail__top"><span class="label" id="dNum">Milestone 01 / 08</span><span class="badge badge--accent" id="dState"><span class="badge__dot"></span>You are here</span></div>
+        <div><h3 id="dTitle">Create the repository</h3><p id="dBody">A repository is only a folder with a few files in the right places. You create them yourself, so nothing about <code class="inline">.git</code> is a mystery again.</p></div>
+        <ol class="steps" id="dSteps">
+          <li class="step is-current"><span class="step__mark"><span>1</span><svg class="ic"><use href="#i-check"/></svg></span>Create .git/objects and .git/refs/heads</li>
+          <li class="step is-locked"><span class="step__mark"><span>2</span><svg class="ic"><use href="#i-check"/></svg></span>Write HEAD so it points at refs/heads/main</li>
+          <li class="step is-locked"><span class="step__mark"><span>3</span><svg class="ic"><use href="#i-check"/></svg></span>Print the confirmation, exit with status 0</li>
+        </ol>
+        <div class="term"><div class="term__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-term"/></svg>what you will be able to run</div><div class="term__body" id="dTerm"><span class="p">$ </span><span class="cmd">./mygit init</span>
+Initialized empty repository in .git/
+<span class="p">$ </span><span class="cmd">cat .git/HEAD</span>
+ref: refs/heads/main</div></div>
+        <div class="detail__foot"><span class="faint" id="dMeta">3 steps · about 45 min<br>First milestone, nothing to install</span><a class="btn btn--primary" href="#start"><span id="dCta">Start at milestone 01</span> <svg class="ic ic--arrow"><use href="#i-arrow"/></svg></a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section__head">
+      <div data-reveal><span class="label label--accent">How a step works</span><h2>Read. Build. Test. Pass.</h2></div>
+      <p class="t-lead" data-reveal>All 34 steps follow the same four-beat loop. Small enough to finish in one sitting, real enough to teach you something.</p>
+    </div>
+    <div class="loop">
+      <article class="card loop__card" data-reveal>
+        <span class="loop__n">01</span><h3>Read the brief</h3><p>A short spec says what to build and why Git does it that way. No fluff.</p>
+        <div class="loop__viz"><div class="spec"><b>Step 3 · Hash it</b><br>Git names an object by the SHA-1 of <code class="inline">blob 12\0</code> plus the file content.</div></div>
+        <svg class="ic loop__arrow"><use href="#i-arrow"/></svg>
+      </article>
+      <article class="card loop__card" data-reveal>
+        <span class="loop__n">02</span><h3>Write the code</h3><p>In your own editor and language. Nothing to copy from a video.</p>
+        <div class="loop__viz"><pre class="code" data-lang="python" data-marks="-++">    return None
+    store = header + data
+    return sha1(store)</pre></div>
+        <svg class="ic loop__arrow"><use href="#i-arrow"/></svg>
+      </article>
+      <article class="card loop__card" data-reveal>
+        <span class="loop__n">03</span><h3>Run the tests</h3><p>One command checks your program against the behaviour of real Git.</p>
+        <div class="loop__viz"><div><span style="color:var(--accent-text)">$ </span><span style="color:var(--text-primary)">make test</span><br><span style="color:var(--success)">✓</span> header is "blob 12\0"<br><span style="color:var(--success)">✓</span> hash is 40 hex characters<br><span style="color:var(--danger)">✕</span> hash matches git <span class="faint">· retry</span></div></div>
+        <svg class="ic loop__arrow"><use href="#i-arrow"/></svg>
+      </article>
+      <article class="card loop__card" data-reveal>
+        <span class="loop__n">04</span><h3>Pass and move on</h3><p>Green tests complete the step, save your progress and unlock the next.</p>
+        <div class="loop__viz"><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge--success"><svg class="ic"><use href="#i-check"/></svg>Step 3 passed</span><span class="faint">3 / 4</span></div><div class="progress--seg progress"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-current"></i></div><span class="faint">Next · Compress and store</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proof">
+  <div class="container proof">
+    <div>
+      <span class="label label--accent" data-reveal>The final test</span>
+      <h2 data-reveal>Real Git can read what your code wrote.</h2>
+      <p class="t-lead" data-reveal>Your objects are byte-for-byte compatible. Point the real <code class="inline">git</code> at the repository your program created and it simply works. That is how you know you understand it.</p>
+      <div class="stats" data-reveal>
+        <div class="stat"><b>8</b><span>Milestones</span></div><div class="stat"><b>34</b><span>Steps</span></div><div class="stat"><b>~11 h</b><span>Start to finish</span></div><div class="stat"><b>5</b><span>Languages</span></div>
+      </div>
+    </div>
+    <div class="term" data-reveal>
+      <div class="term__bar"><svg class="ic" style="width:13px;height:13px"><use href="#i-term"/></svg>your program, then the real thing<span class="sp"></span><span>~/mygit</span></div>
+      <div class="term__body" id="proofTerm"><span class="p">$ </span><span class="cmd">./mygit init</span>
+Initialized empty repository in .git/
+<span class="p">$ </span><span class="cmd">./mygit hash-object -w hello.txt</span>
+<span class="hash">3b18e512dba79e4c8300dd08aeb37f8e728b8dad</span>
+<span class="p">$ </span><span class="cmd">./mygit write-tree</span>
+<span class="hash">68aba62e560c0ebc3396e8ae9335232cd93a3f60</span>
+<span class="p">$ </span><span class="cmd">./mygit commit-tree 68aba62 -m "first commit"</span>
+<span class="hash">9c7e3baa5a84f38fae3fe7c2d45512032ce8ab55</span>
+<span class="p">$ </span><span class="cmd">./mygit branch -f main 9c7e3ba</span>
+<span class="p">$ </span><span class="cmd">git log --oneline</span>   <span class="dim"># now ask the real Git</span>
+<span class="hash">9c7e3ba</span> <span class="inf">(HEAD -> main)</span> first commit
+<span class="p">$ </span><span class="cmd">git fsck --strict --no-progress; echo $?</span>
+<span class="ok">0</span>   <span class="dim"># no errors: it is a real repository</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section__head">
+      <div data-reveal><span class="label label--accent">More to build</span><h2>Pick what you want to understand next.</h2></div>
+      <p class="t-lead" data-reveal>Same format every time: milestones, small steps and tests. Finish Git first or jump straight in.</p>
+    </div>
+    <div class="projects">
+      <a class="project-card" href="#start" data-reveal><div class="project-card__top"><span class="glyph">$_</span><span class="badge badge--success"><span class="badge__dot"></span>Available</span></div><h3>Build your own Shell</h3><p>Parse commands, fork processes and wire up pipes and redirects.</p><div class="project-card__meta"><span class="level level--1"><span class="level__bars"><i></i><i></i><i></i></span>Beginner</span><span><svg class="ic"><use href="#i-steps"/></svg>6 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~8 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+      <a class="project-card" href="#start" data-reveal><div class="project-card__top"><span class="glyph">GET</span><span class="badge badge--success"><span class="badge__dot"></span>Available</span></div><h3>Build your own HTTP server</h3><p>Sockets, request parsing, keep-alive and concurrency from a blank file.</p><div class="project-card__meta"><span class="level level--1"><span class="level__bars"><i></i><i></i><i></i></span>Beginner</span><span><svg class="ic"><use href="#i-steps"/></svg>7 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~9 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+      <a class="project-card" href="#start" data-reveal><div class="project-card__top"><span class="glyph">k:v</span><span class="badge badge--accent"><span class="badge__dot"></span>New</span></div><h3>Build your own Redis</h3><p>A key-value server that speaks the real wire protocol, with expiry.</p><div class="project-card__meta"><span class="level level--2"><span class="level__bars"><i></i><i></i><i></i></span>Intermediate</span><span><svg class="ic"><use href="#i-steps"/></svg>9 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~14 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+      <a class="project-card" href="#start" data-reveal><div class="project-card__top"><span class="glyph">λ</span><span class="badge badge--success"><span class="badge__dot"></span>Available</span></div><h3>Build your own Interpreter</h3><p>Tokenise, parse and evaluate a small language of your own design.</p><div class="project-card__meta"><span class="level level--2"><span class="level__bars"><i></i><i></i><i></i></span>Intermediate</span><span><svg class="ic"><use href="#i-steps"/></svg>9 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~16 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+      <a class="project-card" href="#start" data-reveal><div class="project-card__top"><span class="glyph">SQL</span><span class="badge badge--success"><span class="badge__dot"></span>Available</span></div><h3>Build your own SQLite</h3><p>Read the file format, walk B-trees and answer real SQL queries.</p><div class="project-card__meta"><span class="level level--3"><span class="level__bars"><i></i><i></i><i></i></span>Advanced</span><span><svg class="ic"><use href="#i-steps"/></svg>10 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~18 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+      <a class="project-card is-disabled" href="#start" data-reveal><div class="project-card__top"><span class="glyph">::53</span><span class="badge badge--locked"><svg class="ic"><use href="#i-lock"/></svg>Coming soon</span></div><h3>Build your own DNS resolver</h3><p>Craft packets byte by byte and resolve names recursively.</p><div class="project-card__meta"><span class="level level--2"><span class="level__bars"><i></i><i></i><i></i></span>Intermediate</span><span><svg class="ic"><use href="#i-steps"/></svg>6 milestones</span><span><svg class="ic"><use href="#i-clock"/></svg>~7 h</span><svg class="ic project-card__go"><use href="#i-arrow"/></svg></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="container" id="start">
+  <section class="cta" data-reveal>
+    <div>
+      <span class="label label--accent">Milestone 01 takes about 45 minutes</span>
+      <h2 style="margin-top:16px">Start with an empty folder.<br><span>End with Git.</span></h2>
+      <div class="cta__row"><a class="btn btn--primary btn--lg" href="#top">Start the Git project <svg class="ic ic--arrow"><use href="#i-arrow"/></svg></a><span class="cta__cmd">$ mkdir mygit &amp;&amp; cd mygit</span></div>
+    </div>
+    <form class="cta__form field" id="notify" novalidate>
+      <h4>Not today? Get the next project by email.</h4><p>One message when a new build ships. Nothing else.</p>
+      <div class="row"><label class="input input--lg" id="emailWrap"><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address"></label><button class="btn btn--secondary btn--lg" type="submit">Notify me</button></div>
+      <div class="field__hint" id="emailHint" role="status"></div>
+    </form>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__in">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FF7A1F"/><rect x="6" y="6" width="5" height="8" rx="1" fill="#050608"/><rect x="6" y="16" width="12" height="2.5" rx="1" fill="#050608"/></svg><span>underhood<span>.dev</span></span></a><p>Learn how software really works by building it yourself, from the first empty file.</p></div>
+      <div><h5>Projects</h5><ul><li><a href="#top">Git</a></li><li><a href="#projects">Shell</a></li><li><a href="#projects">HTTP server</a></li><li><a href="#projects">Redis</a></li><li><a href="#projects">SQLite</a></li></ul></div>
+      <div><h5>Learn</h5><ul><li><a href="#journey">The journey</a></li><li><a href="#how">How a step works</a></li><li><a href="#proof">The final test</a></li></ul></div>
+      <div><h5>Account</h5><ul><li><a href="#start">Sign in</a></li><li><a href="#start">Start building</a></li><li><a href="#start">Get updates</a></li></ul></div>
+    </div>
+    <div class="footer__base"><span>© 2027 underhood.dev</span><span>built from scratch · no magic</span></div>
+  </div>
+</footer>
+</body>
+</html>
