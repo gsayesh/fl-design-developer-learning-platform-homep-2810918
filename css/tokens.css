@@ -1,0 +1,147 @@
+/* groundwork design tokens. This file is the single source:
+   tokens.json (W3C design-tokens format) is generated from it by tools/tokens_json.py.
+   Layer 1 = raw values. Layer 2 = roles that point at them. Components use roles only. */
+:root{
+  /* @group color.ink | color | Neutrals, darkest to lightest */
+  --ink-1000:#050608;
+  --ink-950:#0A0B0E;
+  --ink-900:#101216;
+  --ink-850:#15181D;
+  --ink-800:#1C2027;
+  --ink-700:#272C35;
+  --ink-600:#363D49;
+  --ink-500:#565E6C;
+  --ink-400:#808896;
+  --ink-300:#A9B0BC;
+  --ink-200:#CDD2DA;
+  --ink-100:#E8EAEE;
+  --ink-50:#F6F5F0;
+
+  /* @group color.level | color | One colour per milestone, from the ground (1) to the top (8) */
+  --level-1:#EE5524;
+  --level-2:#F36A22;
+  --level-3:#F77D22;
+  --level-4:#FB8F25;
+  --level-5:#FEA12A;
+  --level-6:#FFB333;
+  --level-7:#FFC752;
+  --level-8:#FFDB7C;
+
+  /* @group color.signal | color | Feedback. Never used for decoration */
+  --pass:#4CCB8B;
+  --fail:#FF6161;
+  --warn:#FFE066;
+  --info:#7CC4FF;
+
+  /* @group color.code | color | Syntax colours for code blocks */
+  --code-plain:#E8EAEE;
+  --code-keyword:#C9A7FF;
+  --code-string:#9BE3A3;
+  --code-function:#8CC8FF;
+  --code-number:#FFC752;
+  --code-comment:#6B7382;
+
+  /* @group color.role | color | What components use */
+  --bg:var(--ink-950);
+  --surface-1:var(--ink-900);
+  --surface-2:var(--ink-850);
+  --surface-3:var(--ink-800);
+  --well:var(--ink-1000);
+  --line:var(--ink-700);
+  --line-strong:var(--ink-600);
+  --text:var(--ink-50);
+  --text-2:var(--ink-300);
+  --text-3:var(--ink-400);
+  --text-off:var(--ink-500);
+  --accent:var(--level-6);
+  --accent-hover:var(--level-7);
+  --action:var(--ink-50);
+  --action-lip:var(--ink-400);
+  --on-accent:#140A02;
+  --on-level:#170B03;
+  --focus:var(--info);
+
+  /* @group font.family | fontFamily | Three families, each with one job */
+  --font-display:"Funnel Display","Funnel Sans",system-ui,sans-serif;
+  --font-sans:"Funnel Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  /* @group font.size | dimension | Type scale */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-md:16px;
+  --text-lg:18px;
+  --text-xl:22px;
+  --text-2xl:28px;
+  --text-3xl:36px;
+  --text-4xl:48px;
+  --text-5xl:64px;
+  --text-6xl:84px;
+
+  /* @group font.weight | fontWeight | Weights in use */
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+
+  /* @group font.leading | number | Line height */
+  --leading-display:1;
+  --leading-title:1.15;
+  --leading-body:1.55;
+
+  /* @group font.tracking | dimension | Letter spacing */
+  --tracking-display:-0.03em;
+  --tracking-title:-0.015em;
+  --tracking-label:0.08em;
+
+  /* @group space | dimension | Spacing, 4 px base */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:96px;
+  --space-10:128px;
+
+  /* @group radius | dimension | Corners. Slabs stay square */
+  --radius-0:0px;
+  --radius-1:3px;
+  --radius-2:6px;
+  --radius-3:10px;
+  --radius-full:999px;
+
+  /* @group border | dimension | Line weights */
+  --border-1:1px;
+  --border-2:2px;
+
+  /* @group depth | dimension | Drawn thickness of a slab. Height is drawn on the shape, never a drop shadow */
+  --depth-1:4px;
+  --depth-2:8px;
+  --depth-3:24px;
+
+  /* @group size | dimension | Control heights and page measures */
+  --control-sm:32px;
+  --control-md:44px;
+  --control-lg:56px;
+  --page-max:1248px;
+  --gutter:24px;
+  --nav-height:72px;
+
+  /* @group motion.duration | duration | How long things take */
+  --dur-1:120ms;
+  --dur-2:220ms;
+  --dur-3:420ms;
+  --dur-4:700ms;
+
+  /* @group motion.ease | cubicBezier | How they move */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in-out:cubic-bezier(.6,0,.3,1);
+  --ease-land:cubic-bezier(.3,1.35,.5,1);
+
+  /* @group z | number | Stacking order */
+  --z-nav:50;
+  --z-pop:60;
+  --z-toast:70;
+}

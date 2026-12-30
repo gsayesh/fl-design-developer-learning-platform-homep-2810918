@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>groundwork: build your own Git, from the ground up</title>
+<meta name="description" content="Learn how software works by building it. Start with Git: eight milestones, 34 small steps, each one checked against the real thing.">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="groundwork, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#EE5524" d="M2 20h19v5H2z"/><path fill="#F7926B" d="M2 20l3-3h19l-3 3z"/><path fill="#8F3113" d="M21 20l3-3v5l-3 3z"/><path fill="#FFB333" d="M2 12h19v5H2z"/><path fill="#FFD084" d="M2 12l3-3h19l-3 3z"/><path fill="#9A6A1B" d="M21 12l3-3v5l-3 3z"/><path fill="#FFDB7C" d="M2 4h19v5H2z"/><path fill="#FFEBB5" d="M2 4l3-3h19l-3 3z"/><path fill="#9C8548" d="M21 4l3-3v5l-3 3z"/></svg>
+      <span>groundwork</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#start">Step by step</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <div class="nav__right">
+      <a href="#start" class="nav__signin">Sign in</a>
+      <a href="#start" class="btn btn--secondary btn--sm">Start building</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero__copy">
+      <p class="label hero__eyebrow">Featured project</p>
+      <h1 class="display">Build your own Git, from the ground up.</h1>
+      <p class="hero__sub">Eight milestones, bottom to top. Each one is a real Git command that you write yourself and check against the real thing.</p>
+      <div class="hero__cta">
+        <a href="#start" class="btn btn--primary btn--lg">Start milestone 01 <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#milestones" class="link">See all eight <svg class="i"><use href="#i-down"/></svg></a>
+      </div>
+      <p class="hero__meta">Milestone 01 takes about 20 minutes. Write it in Python, Go, Rust, TypeScript or C.</p>
+    </div>
+
+    <div class="hero__viz">
+      <div class="tower">
+        <div class="dim" aria-hidden="true"><span>8 milestones · 34 steps · about 10 h</span></div>
+        <ol class="stack stack--lg hero__stack" id="stack" style="--n:8" aria-label="The eight milestones, first at the bottom">
+          <li><a class="slab lv1" href="#start"><span class="slab__n">01</span><span class="slab__t">An empty repository</span><code class="slab__c">init</code><span class="slab__go"><span>Start here</span><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="slab lv2" href="#m2"><span class="slab__n">02</span><span class="slab__t">Store a file</span><code class="slab__c">hash-object</code><span class="slab__s">5 steps</span></a></li>
+          <li><a class="slab lv3" href="#m3"><span class="slab__n">03</span><span class="slab__t">Read it back</span><code class="slab__c">cat-file</code><span class="slab__s">4 steps</span></a></li>
+          <li><a class="slab lv4" href="#m4"><span class="slab__n">04</span><span class="slab__t">Snapshot a folder</span><code class="slab__c">write-tree</code><span class="slab__s">5 steps</span></a></li>
+          <li><a class="slab lv5" href="#m5"><span class="slab__n">05</span><span class="slab__t">Record a commit</span><code class="slab__c">commit-tree</code><span class="slab__s">4 steps</span></a></li>
+          <li><a class="slab lv6" href="#m6"><span class="slab__n">06</span><span class="slab__t">Name your work</span><code class="slab__c">branch</code><span class="slab__s">4 steps</span></a></li>
+          <li><a class="slab lv7" href="#m7"><span class="slab__n">07</span><span class="slab__t">Walk the history</span><code class="slab__c">log</code><span class="slab__s">4 steps</span></a></li>
+          <li><a class="slab lv8" href="#m8"><span class="slab__n">08</span><span class="slab__t">Go back in time</span><code class="slab__c">checkout</code><span class="slab__s">5 steps</span></a></li>
+        </ol>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+      <p class="hero__ground label"><span>~/mygit</span><span>an empty folder</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--band" id="start">
+  <div class="wrap">
+    <header class="sec__head" data-reveal>
+      <p class="label">Milestone 01 · An empty repository</p>
+      <h2 class="h2">Three steps, and Git believes you.</h2>
+      <p class="lead">Every step is one small action: read what to do, write a few lines, run the check.</p>
+    </header>
+
+    <div class="steps">
+      <aside class="steps__side" data-reveal>
+        <div>
+          <div class="stack"><div class="slab lv1"><span class="slab__n">01</span><span class="slab__t">An empty repository</span></div></div>
+          <div class="ground"></div>
+        </div>
+        <div class="steps__progress">
+          <span class="meter lv1" id="meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+          <p><b id="done">1</b> of 3 steps passed<br><span class="muted" id="doneNote">about 20 minutes in all</span></p>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:8px">Your language</p>
+          <div class="tabs" role="tablist" id="langs">
+            <button class="tab" role="tab" aria-selected="true" data-lang="py">Python</button>
+            <button class="tab" role="tab" aria-selected="false" data-lang="go">Go</button>
+            <button class="tab" role="tab" aria-selected="false" data-lang="rs">Rust</button>
+            <button class="tab" role="tab" aria-selected="false" data-lang="ts">TS</button>
+            <button class="tab" role="tab" aria-selected="false" data-lang="c">C</button>
+          </div>
+        </div>
+        <div class="alert alert--pass" id="built" hidden><svg class="i"><use href="#i-check"/></svg><p><b>Milestone 01 built</b>Next up: <a class="link" href="#m2">02 Store a file</a></p></div>
+        <button class="btn btn--ghost btn--sm" id="reset" type="button"><svg class="i"><use href="#i-redo"/></svg> Start over</button>
+      </aside>
+
+      <ol class="steps__list">
+        <li class="step is-passed" data-reveal>
+          <header class="step__head"><span class="label">Step 1 of 3</span><h3>Make the two folders</h3><span class="tag tag--pass step__tag">Passed</span></header>
+          <div class="step__body">
+            <div>
+              <p class="step__do">Git looks for a folder named <code>.git</code>. Inside, it needs a place for objects and a place for branch names.</p>
+              <div class="code"><div class="code__bar"><span class="code__file">mygit.py</span><span>you write this</span></div><pre><code data-code="s1">import os
+
+os.makedirs(".git/objects")
+os.makedirs(".git/refs/heads")</code></pre></div>
+            </div>
+            <div class="step__check">
+              <p class="label">Check</p>
+              <div class="term"><div class="term__cmd">ls .git</div><div class="term__out">objects  refs</div><div class="term__ok"><svg class="i"><use href="#i-check"/></svg><span>Both folders exist</span></div></div>
+              <button class="btn btn--secondary" data-run type="button" hidden>Run check</button>
+            </div>
+          </div>
+        </li>
+        <li class="step is-current" data-reveal>
+          <header class="step__head"><span class="label">Step 2 of 3</span><h3>Point HEAD at main</h3><span class="tag tag--current step__tag">You are here</span></header>
+          <div class="step__body">
+            <div>
+              <p class="step__do"><code>HEAD</code> is one line of text. It tells Git which branch you are on, even before that branch exists.</p>
+              <div class="code"><div class="code__bar"><span class="code__file">mygit.py</span><span>you write this</span></div><pre><code data-code="s2">with open(".git/HEAD", "w") as f:
+    f.write("ref: refs/heads/main\n")</code></pre></div>
+            </div>
+            <div class="step__check">
+              <p class="label">Check</p>
+              <div class="term"><div class="term__cmd">cat .git/HEAD</div><div class="term__out" hidden>ref: refs/heads/main</div><div class="term__ok" hidden><svg class="i"><use href="#i-check"/></svg><span>HEAD points at main</span></div></div>
+              <button class="btn btn--primary" data-run type="button">Run check</button>
+            </div>
+          </div>
+        </li>
+        <li class="step is-todo" data-reveal>
+          <header class="step__head"><span class="label">Step 3 of 3</span><h3>Ask the real Git</h3><span class="tag tag--todo step__tag">To do</span></header>
+          <div class="step__body">
+            <div>
+              <p class="step__do">Nothing to write this time. Ask the real Git what it makes of your folder.</p>
+              <p class="step__do">If it names your branch, milestone 01 is built: Git reads what your code wrote.</p>
+            </div>
+            <div class="step__check">
+              <p class="label">Check</p>
+              <div class="term"><div class="term__cmd">git status</div><div class="term__out" hidden>On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)</div><div class="term__ok" hidden><svg class="i"><use href="#i-check"/></svg><span>Real Git accepts your repository</span></div></div>
+              <button class="btn btn--secondary" data-run type="button" disabled>Pass step 2 first</button>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="milestones">
+  <div class="wrap">
+    <header class="sec__head" data-reveal>
+      <p class="label">The whole journey</p>
+      <h2 class="h2">Eight milestones. Each one ends with a command you wrote.</h2>
+      <p class="lead">You always know where you are, what comes next and how you will know it works.</p>
+    </header>
+
+    <div class="journey">
+      <aside class="jside" aria-hidden="true">
+        <div class="jstack" id="jstack">
+          <a class="lv1 is-on" href="#m1"><span>01</span>init</a>
+          <a class="lv2 is-on" href="#m2"><span>02</span>hash-object</a>
+          <a class="lv3 is-on" href="#m3"><span>03</span>cat-file</a>
+          <a class="lv4 is-on" href="#m4"><span>04</span>write-tree</a>
+          <a class="lv5 is-on" href="#m5"><span>05</span>commit-tree</a>
+          <a class="lv6 is-on" href="#m6"><span>06</span>branch</a>
+          <a class="lv7 is-on" href="#m7"><span>07</span>log</a>
+          <a class="lv8 is-on" href="#m8"><span>08</span>checkout</a>
+        </div>
+        <div class="ground"></div>
+        <p class="label jside__count"><b id="jcount">08</b> of 08 built</p>
+      </aside>
+
+      <div class="miles">
+        <article class="mile lv1" id="m1" data-reveal>
+          <div class="mile__n">01</div>
+          <div><div class="mile__top"><h3 class="h3">An empty repository</h3><code class="cmd">mygit init</code></div>
+            <p class="muted">A repository is a folder named .git with two folders and one file inside. You create them.</p>
+            <p class="mile__after"><b>After this</b> Real Git treats your folder as a repository.</p></div>
+          <div><ol class="mile__steps"><li>Make the two folders</li><li>Point HEAD at main</li><li>Ask the real Git</li></ol><p class="mile__meta">3 steps · 20 min</p></div>
+        </article>
+        <article class="mile lv2" id="m2" data-reveal>
+          <div class="mile__n">02</div>
+          <div><div class="mile__top"><h3 class="h3">Store a file</h3><code class="cmd">mygit hash-object</code></div>
+            <p class="muted">Git keeps every file as a blob: a short header, then the content, named by its SHA-1 and compressed.</p>
+            <p class="mile__after"><b>After this</b> “hello world” gets the id 3b18e51, the same one Git gives it.</p></div>
+          <div><ol class="mile__steps"><li>Read the file as bytes</li><li>Put the header in front: blob 12\0</li><li>Name it with SHA-1</li><li>Compress it with zlib</li><li>Save it under objects/3b/18e5…</li></ol><p class="mile__meta">5 steps · 1 h 15 min</p></div>
+        </article>
+        <article class="mile lv3" id="m3" data-reveal>
+          <div class="mile__n">03</div>
+          <div><div class="mile__top"><h3 class="h3">Read it back</h3><code class="cmd">mygit cat-file</code></div>
+            <p class="muted">The way back: find an object by its id, inflate it and tell the header from the content.</p>
+            <p class="mile__after"><b>After this</b> cat-file -p 3b18e51 prints hello world.</p></div>
+          <div><ol class="mile__steps"><li>Find the file from the id</li><li>Inflate it with zlib</li><li>Split header and content at the zero byte</li><li>Print the type, the size or the content</li></ol><p class="mile__meta">4 steps · 50 min</p></div>
+        </article>
+        <article class="mile lv4" id="m4" data-reveal>
+          <div class="mile__n">04</div>
+          <div><div class="mile__top"><h3 class="h3">Snapshot a folder</h3><code class="cmd">mygit write-tree</code></div>
+            <p class="muted">A tree lists a folder: one entry per file with its mode, its name and the 20 raw bytes of its id.</p>
+            <p class="mile__after"><b>After this</b> One id stands for a whole folder, however deep.</p></div>
+          <div><ol class="mile__steps"><li>List the folder in Git’s order</li><li>Write one entry: mode, name, id</li><li>Go into sub-folders first</li><li>Store the tree as an object</li><li>Compare with git ls-tree</li></ol><p class="mile__meta">5 steps · 1 h 40 min</p></div>
+        </article>
+        <article class="mile lv5" id="m5" data-reveal>
+          <div class="mile__n">05</div>
+          <div><div class="mile__top"><h3 class="h3">Record a commit</h3><code class="cmd">mygit commit-tree</code></div>
+            <p class="muted">A commit is a few lines of text: which tree, which parent, who, when, and your message.</p>
+            <p class="mile__after"><b>After this</b> git log shows a commit that your own code wrote.</p></div>
+          <div><ol class="mile__steps"><li>Write the tree and parent lines</li><li>Add author, time and time zone</li><li>Add the message after an empty line</li><li>Store it and read it with git log</li></ol><p class="mile__meta">4 steps · 1 h 10 min</p></div>
+        </article>
+        <article class="mile lv6" id="m6" data-reveal>
+          <div class="mile__n">06</div>
+          <div><div class="mile__top"><h3 class="h3">Name your work</h3><code class="cmd">mygit branch</code></div>
+            <p class="muted">A branch is a 41-byte file: the forty characters of a commit id and a line break. HEAD says which one you are on.</p>
+            <p class="mile__after"><b>After this</b> Your tool creates branches and switches between them.</p></div>
+          <div><ol class="mile__steps"><li>Write the commit id to refs/heads/main</li><li>Read HEAD and follow it</li><li>Create a second branch</li><li>Point HEAD at it</li></ol><p class="mile__meta">4 steps · 1 h</p></div>
+        </article>
+        <article class="mile lv7" id="m7" data-reveal>
+          <div class="mile__n">07</div>
+          <div><div class="mile__top"><h3 class="h3">Walk the history</h3><code class="cmd">mygit log</code></div>
+            <p class="muted">Every commit names its parent, so history is a chain you can follow back to the first commit.</p>
+            <p class="mile__after"><b>After this</b> Your tool prints its own history.</p></div>
+          <div><ol class="mile__steps"><li>Read a commit object</li><li>Follow parent after parent</li><li>Print id, author, date and message</li><li>Stop at the first commit</li></ol><p class="mile__meta">4 steps · 1 h 15 min</p></div>
+        </article>
+        <article class="mile lv8" id="m8" data-reveal>
+          <div class="mile__n">08</div>
+          <div><div class="mile__top"><h3 class="h3">Go back in time</h3><code class="cmd">mygit checkout</code></div>
+            <p class="muted">Read a commit, read its tree and write every file back to disk the way it was.</p>
+            <p class="mile__after"><b>After this</b> Any version you saved comes back. Now commit your tool with your tool.</p></div>
+          <div><ol class="mile__steps"><li>Turn a branch name or an id into a commit</li><li>Read its tree, folder by folder</li><li>Write the files back to disk</li><li>Remove what is not in the snapshot</li><li>Move HEAD</li></ol><p class="mile__meta">5 steps · 2 h 30 min</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--band" id="projects">
+  <div class="wrap">
+    <header class="sec__head" data-reveal>
+      <p class="label">More projects</p>
+      <h2 class="h2">Same method, other tools.</h2>
+      <p class="lead">Every project is a stack of milestones, and every stack starts with one small layer.</p>
+    </header>
+    <div class="projects">
+      <a class="card proj" href="#top" data-reveal><span class="tower" style="--n:5"><i></i><i></i><i></i><i></i><i></i></span><h3 class="h3">HTTP server</h3><p class="proj__meta">5 milestones · 6 h</p><p class="proj__first"><b>Layer 01</b> Accept one connection.</p></a>
+      <a class="card proj" href="#top" data-reveal><span class="tower" style="--n:6"><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 class="h3">Shell</h3><p class="proj__meta">6 milestones · 8 h</p><p class="proj__first"><b>Layer 01</b> Read a line and print it back.</p></a>
+      <a class="card proj" href="#top" data-reveal><span class="tower" style="--n:7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 class="h3">Redis</h3><p class="proj__meta">7 milestones · 12 h</p><p class="proj__first"><b>Layer 01</b> Answer PING with PONG.</p></a>
+      <a class="card proj" href="#top" data-reveal><span class="tower" style="--n:9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 class="h3">SQLite</h3><p class="proj__meta">9 milestones · 20 h</p><p class="proj__first"><b>Layer 01</b> Read the 100-byte file header.</p></a>
+      <a class="card proj" href="#top" data-reveal><span class="tower" style="--n:10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 class="h3">Interpreter</h3><p class="proj__meta">10 milestones · 24 h</p><p class="proj__first"><b>Layer 01</b> Turn text into tokens.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap" data-reveal>
+    <h2 class="display">The first layer takes twenty minutes.</h2>
+    <a href="#start" class="btn btn--primary btn--lg">Start milestone 01 <svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="foot__brand">groundwork</span>
+    <nav aria-label="Footer"><a href="#start">Step by step</a><a href="#milestones">Milestones</a><a href="#projects">Projects</a></nav>
+    <span class="foot__note">© 2027 groundwork. Placeholder name and logo.</span>
+  </div>
+</footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="js/paint.js"></script>
+<script defer src="js/site.js"></script>
+</body>
+</html>
